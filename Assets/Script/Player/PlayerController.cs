@@ -30,10 +30,6 @@ public class PlayerController : MonoBehaviour
                     context.ReadValue<Vector2>());
                 break;
 
-            case "Look":
-                _combatant.Aim.SetLookInput(
-                    context.ReadValue<Vector2>());
-                break;
 
             case "Jump":
                 if (context.performed)
