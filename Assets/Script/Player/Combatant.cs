@@ -4,6 +4,8 @@ using UnityEngine;
 [RequireComponent(typeof(AimController))]
 [RequireComponent(typeof(TrionManager))]
 [RequireComponent(typeof(DamageReceiver))]
+[RequireComponent(typeof(TriggerLoadOut))]
+[RequireComponent(typeof(TriggerUseController))]
 public class Combatant : MonoBehaviour
 {
     private CharacterMotor _characterMotor;
@@ -11,10 +13,14 @@ public class Combatant : MonoBehaviour
 
     public CharacterMotor Motor => _characterMotor;
     public AimController Aim => _aimController;
+    public TriggerLoadOut Loadout { get; private set; }
+    public TriggerUseController TriggerUse { get; private set; }
 
     private void Awake()
     {
         _characterMotor = GetComponent<CharacterMotor>();
         _aimController = GetComponent<AimController>();
+        Loadout = GetComponent<TriggerLoadOut>();
+        TriggerUse = GetComponent<TriggerUseController>();
     }
 }
