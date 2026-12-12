@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Senku
   m_EditorClassIdentifier: Assembly-CSharp::TriggerDefinition
   _id: 11
-  _category: 0
+  _category: 2
   allowedSides: -1
   activationMode: 0
-  requiredPartnerCategory: 0
-  requiredPartnerId: 0
+  requiredPartnerCategory: 2
+  requiredPartnerId: 6

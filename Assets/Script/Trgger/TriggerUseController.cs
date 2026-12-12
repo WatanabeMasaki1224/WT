@@ -9,7 +9,7 @@ public enum TriggerUseKind
 }
 
 [Serializable]
-public sealed class CompositeRecipe
+public sealed class CompositeRecip
 {
     [SerializeField] private string recipeName;
     [SerializeField] private TriggerId mainTrigger;

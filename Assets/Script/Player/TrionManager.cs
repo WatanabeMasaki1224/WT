@@ -21,12 +21,14 @@ public class TrionManager : MonoBehaviour
     public void Consume(float amount)
     {
         ApplyReduction(amount);
+        Debug.Log($"トリオン消費：{amount} / 残量：{CurrentTrion}");
     }
 
     // 受けたダメージ分、トリオンを減らす。
     public void ApplyDamage(float amount)
     {
         ApplyReduction(amount);
+        Debug.Log($"トリオン減少：{amount} / 残量：{CurrentTrion}");
     }
 
     private void ApplyReduction(float amount)
