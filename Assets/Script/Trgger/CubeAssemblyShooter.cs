@@ -6,8 +6,8 @@ using UnityEngine;
 public class CubeAssemblyShooter : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private CubeFragment cubePrefab;
-    [SerializeField] private Transform muzzle;
+    [SerializeField] private CubeFragment _cubePrefab;
+    [SerializeField] private Transform _muzzle;
 
     [Header("Cube")]
     [SerializeField, Range(2, 3)]
@@ -26,6 +26,7 @@ public class CubeAssemblyShooter : MonoBehaviour
     [SerializeField] private float _shotSpeed = 20f;
 
     public bool IsFiring { get; private set; }
+    public Transform Muzzle => _muzzle;
     public event Action ShotSequenceCompleted;
     public bool TryStartShot(
         Combatant shooter,
@@ -38,7 +39,7 @@ public class CubeAssemblyShooter : MonoBehaviour
             return false;
         }
 
-        if (shooter == null || cubePrefab == null || muzzle == null)
+        if (shooter == null || _cubePrefab == null || _muzzle == null)
         {
             Debug.LogError(
                 "Combatant、Cube Prefab、Muzzleを設定してください。",
@@ -60,7 +61,7 @@ public class CubeAssemblyShooter : MonoBehaviour
         int cubeCount = count * count * count;
         float smallCubeSize = _cubeSize / count;
         var root = new GameObject("CubeAssembly");
-        root.transform.SetPositionAndRotation(muzzle.position + muzzle.forward * _spawnDistance, muzzle.rotation);
+        root.transform.SetPositionAndRotation(_muzzle.position + _muzzle.forward * _spawnDistance, _muzzle.rotation);
         var cubes = new CubeFragment[cubeCount];
         var splitPositions = new Vector3[cubeCount];
         int index = 0;
@@ -74,7 +75,7 @@ public class CubeAssemblyShooter : MonoBehaviour
                         (x - (count - 1) * 0.5f) * smallCubeSize,
                         (y - (count - 1) * 0.5f) * smallCubeSize,
                         (z - (count - 1) * 0.5f) * smallCubeSize);
-                    CubeFragment cube = Instantiate(cubePrefab, root.transform);
+                    CubeFragment cube = Instantiate(_cubePrefab, root.transform);
                     cube.transform.localPosition = startPosition;
                     cube.transform.localRotation = Quaternion.identity;
                     cube.transform.localScale = Vector3.one * smallCubeSize;
