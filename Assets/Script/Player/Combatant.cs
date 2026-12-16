@@ -12,6 +12,7 @@ public class Combatant : MonoBehaviour
     private AimController _aimController;
     public CharacterMotor Motor => _characterMotor;
     public AimController Aim => _aimController;
+    public AimAssist AimAssist { get; private set; }
     public TrionManager Trion { get; private set; }
     public DamageReceiver DamageReceiver { get; private set; }
     public TriggerLoadOut Loadout { get; private set; }
@@ -25,5 +26,6 @@ public class Combatant : MonoBehaviour
         DamageReceiver = GetComponent<DamageReceiver>();
         Loadout = GetComponent<TriggerLoadOut>();
         TriggerUse = GetComponent<TriggerUseController>();
+        AimAssist = GetComponent<AimAssist>();
     }
 }
